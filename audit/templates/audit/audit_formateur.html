@@ -1,0 +1,15 @@
+<h2>Audit global par formateur</h2>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Choisir formateur :</label>
+    <select name="formateur">
+        {% for f in formateurs %}
+            <option value="{{ f.id }}">{{ f.nom }}</option>
+        {% endfor %}
+    </select>
+
+    <br><br>
+    <button type="submit">Auditer tous les modules</button>
+</form>

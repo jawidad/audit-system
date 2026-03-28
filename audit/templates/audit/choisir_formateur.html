@@ -1,0 +1,12 @@
+<h2>Mes audits</h2>
+
+<h2>Choisir un formateur à auditer</h2>
+
+<ul>
+    {% for f in formateurs %}
+        <li>
+            {{ f.nom }}
+            <a href="/modules-formateur/{{ f.id }}/">Voir ses modules</a>
+        </li>
+    {% endfor %}
+</ul>

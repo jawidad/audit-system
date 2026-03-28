@@ -1,0 +1,21 @@
+<h2>Mes modules à auditer</h2>
+
+<table border="1">
+<tr>
+    <th>Groupe</th>
+    <th>Module</th>
+    <th>Formateur</th>
+    <th>Action</th>
+</tr>
+
+{% for m in modules %}
+<tr>
+    <td>{{ m.groupe.nom }}</td>
+    <td>{{ m.nom }}</td>
+    <td>{{ m.formateur.nom }}</td>
+    <td>
+        <a href="/audit/{{ m.id }}/">Auditer</a>
+    </td>
+</tr>
+{% endfor %}
+</table>

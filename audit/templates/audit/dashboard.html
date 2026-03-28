@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Dashboard Audit</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body class="bg-light">
+<div style="margin-bottom: 20px;">
+    <a href="{% url 'mes_audits' %}" class="btn btn-primary">📋 Mes audits</a>
+    <a href="{% url 'choisir_formateur' %}" class="btn btn-success">➕ Ajouter un audit</a>
+    <a href="{% url 'mes_audits' %}" class="btn btn-warning">✏️ Modifier un audit</a>
+
+
+    
+</div>
+<div class="container mt-4">
+
+    <h2 class="mb-4"> Dashboard Formateur</h2>
+
+<div style="display:flex; gap:20px;">
+    <div style="background:green;color:white;padding:20px;">
+        Audits effectués<br>
+        <b>{{ nb_audits }}</b>
+    </div>
+</div>
+
+<hr>
+
+<h3>Liste des audits effectués</h3>
+
+<table border="1" cellpadding="10">
+<tr>
+    <th>Module</th>
+    <th>Formateur audité</th>
+    <th>Note</th>
+    <th>Date</th>
+    <th>PDF</th>
+</tr>
+
+{% for a in audits %}
+<tr>
+    <td>{{ a.module.nom }}</td>
+    <td>{{ a.module.formateur.nom }}</td>
+    <td>{{ a.note }}/20</td>
+    <td>{{ a.date }}</td>
+    <td>
+        <a href="{% url 'export_pdf' a.id %}" target="_blank">
+            📄 Télécharger
+        </a>
+    </td>
+</tr>
+{% empty %}
+<tr>
+    <td colspan="5">Aucun audit effectué</td>
+</tr>
+{% endfor %}
+</table>    </div>
+
+    <!-- 🔹 GRAPHIQUES -->
+    <div class="row mt-5">
+
+        <div class="col-md-6">
+            <div class="card shadow p-3">
+                <h5>Répartition des audits</h5>
+                <canvas id="chartType"></canvas>
+            </div>
+        </div>
+
+        <div class="col-md-6">
+            <div class="card shadow p-3">
+                <h5>Audits par module</h5>
+                <canvas id="chartModules"></canvas>
+            </div>
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+   const types = JSON.parse('{{ stats_type|escapejs }}');
+   const modules = JSON.parse('{{ stats_modules|escapejs }}');
+
+    new Chart(document.getElementById('chartType'), {
+        type: 'pie',
+        data: {
+            labels: types.map(x => x.type_exam),
+            datasets: [{
+                data: types.map(x => x.total)
+            }]
+        }
+    });
+
+    // 🔹 Graphique modules
+    new Chart(document.getElementById('chartModules'), {
+        type: 'bar',
+        data: {
+            labels: modules.map(x => x.module__nom),
+            datasets: [{
+                label: 'Nombre d’audits',
+                data: modules.map(x => x.total)
+            }]
+        }
+    });
+
+</script>
+
+</body>
+</html>

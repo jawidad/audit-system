@@ -1,0 +1,38 @@
+<h2>Audit du module</h2>
+
+<p><b>Groupe :</b> {{ module.groupe.nom }}</p>
+<p><b>Module :</b> {{ module.nom }}</p>
+<p><b>Formateur :</b> {{ module.formateur.nom }}</p>
+
+<form method="post">
+    {% csrf_token %}
+
+    <label>Type :</label>
+    <select name="type_exam">
+        <option value="CC">CC</option>
+        <option value="EFM">EFM</option>
+    </select><br><br>
+
+    <label>Nombre de copies :</label>
+    <input type="number" name="copies"><br><br>
+
+    <label>Nombre de stagiaires :</label>
+    <input type="number" name="stagiaires"><br><br>
+
+    <label>Présence énoncé :</label>
+    <input type="checkbox" name="enonce"><br><br>
+
+    <label>Présence Liste d'émargement :</label>
+    <input type="checkbox" name="liste"><br><br>
+
+        <label>Barème:</label>
+<select name="bareme">
+    <option value="20">/20</option>
+    <option value="40">/40</option>
+</select><br>
+
+    <label>Remarque :</label>
+    <textarea name="remarque"></textarea><br><br>
+
+    <button type="submit">Valider audit</button>
+</form>
